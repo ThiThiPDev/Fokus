@@ -82,6 +82,12 @@ const contagemRegressiva = () => {
     if (tempoDecorridoEmSegundos <= 0) {
         zerar()
         audioTempoFinalizado.play()
+        
+        const focoAtivo = html.getAttribute('data-contexto') == 'foco'
+        if (focoAtivo) {
+            const evento = new CustomEvent('FocoFinalizado')
+            document.dispatchEvent(evento)
+        }
 
         setTimeout(() => {
             if (html.getAttribute('data-contexto') === 'foco') {
