@@ -293,6 +293,22 @@ h1, h2, h3, h4, h5, h6 {
     .toggle {
         -webkit-tap-highlight-color: transparent;
     }
+
+    .app_button-more {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__button--add-task {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__section-task-header__li__button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__form-footer__button {
+        -webkit-tap-highlight-color: transparent;
+    }
 }
 
 /* Para Celulares */
@@ -328,6 +344,26 @@ h1, h2, h3, h4, h5, h6 {
 
     .toggle {
         -webkit-tap-highlight-color: transparent;
+    }
+
+    .app_button-more {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__button--add-task {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__section-task-header__li__button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__form-footer__button {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__form-footer__button--delete {
+        font-size: 5rem;
     }
 }
 
