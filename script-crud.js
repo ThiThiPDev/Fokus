@@ -10,6 +10,9 @@ const paragrafoDescricaoTarefa = document.querySelector('.app__section-active-ta
 const btnRemoverConcluidas = document.querySelector('#btn-remover-concluidas')
 const btnRemoverTodas = document.querySelector('#btn-remover-todas')
 
+const btnMais = document.querySelector('.app_button-more')
+const menuTarefas = document.querySelector('.app__section-task-header__ul')
+
 let tarefas = JSON.parse(localStorage.getItem('tarefas')) || []
 let tarefaSelecionada = null
 let liTarefaSelecionada = null
@@ -143,3 +146,7 @@ const removerTarefas = (somenteCompletas) => {
 
 btnRemoverConcluidas.onclick = () => removerTarefas(true)
 btnRemoverTodas.onclick = () => removerTarefas(false)
+
+btnMais.addEventListener('click', () => {
+    menuTarefas.classList.toggle('active')
+})
