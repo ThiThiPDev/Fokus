@@ -5,6 +5,7 @@ const formAdicionarTarefa = document.querySelector('.app__form-add-task')
 const textarea = document.querySelector('.app__form-textarea')
 const ulTarefas = document.querySelector('.app__section-task-list')
 const btnCancelar = document.querySelector('.app__form-footer__button--cancel')
+const btnDeletar = document.querySelector('.app__form-footer__button--delete')
 const paragrafoDescricaoTarefa = document.querySelector('.app__section-active-task-description')
 
 const btnRemoverConcluidas = document.querySelector('#btn-remover-concluidas')
@@ -13,12 +14,12 @@ const btnRemoverTodas = document.querySelector('#btn-remover-todas')
 const btnMais = document.querySelector('.app_button-more')
 const menuTarefas = document.querySelector('.app__section-task-header__ul')
 
-let tarefas = JSON.parse(localStorage.getItem('tarefas')) || []
+let tarefas = JSON.parse(sessionStorage.getItem('tarefas')) || []
 let tarefaSelecionada = null
 let liTarefaSelecionada = null
 
 function atualizarTarefas () {
-        localStorage.setItem('tarefas', JSON.stringify(tarefas))
+    sessionStorage.setItem('tarefas', JSON.stringify(tarefas))
 }
 
 const limparFormulario = () => {
@@ -146,7 +147,13 @@ const removerTarefas = (somenteCompletas) => {
 
 btnRemoverConcluidas.onclick = () => removerTarefas(true)
 btnRemoverTodas.onclick = () => removerTarefas(false)
+limparFormulario()
 
 btnMais.addEventListener('click', () => {
     menuTarefas.classList.toggle('active')
+})
+
+btnDeletar.addEventListener('click', (evento) => {
+    evento.preventDefault()
+    textarea.value = ''
 })

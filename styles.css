@@ -1,3 +1,8 @@
+
+/* ========================================
+   SEU STYLE.CSS ORIGINAL
+======================================== */
+
 :root {
     --color-primary: #123456;
     --color-secondary: #FFF;
@@ -375,11 +380,30 @@ h1, h2, h3, h4, h5, h6 {
     }
 
     .app__form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
     gap: 0.5rem;
-    justify-content: space-between;
-    padding-right: 1.2rem;
+    width: 100%;
     box-sizing: border-box;
-    }
+}
+
+.app__form-footer button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 0.85rem;
+    font-size: 1.3rem;
+    white-space: nowrap;
+    flex-shrink: 1;
+}
+
+.app__form-footer button img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
 
     .splitter {
         display: none;
@@ -445,6 +469,7 @@ h1, h2, h3, h4, h5, h6 {
     font-style: normal;
     font-weight: 600;
     line-height: 150%;
+    display: none;
 }
 
 .app__section-tasks-heading {
@@ -471,7 +496,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .app__section-active-task-label {
     font-family: Montserrat;
-    font-size: 1.25rem;
+    font-size: 2.0rem;
     font-style: normal;
     font-weight: 400;
     line-height: 150%;
@@ -609,4 +634,292 @@ h1, h2, h3, h4, h5, h6 {
     color: #e6e6e6;
     opacity: 0.8;
     cursor: not-allowed;
+}
+
+
+/* ========================================
+   FORMULÁRIO DE TAREFAS - DARK PURPLE
+======================================== */
+
+.app__form-add-task {
+    background: linear-gradient(
+        135deg,
+        rgba(38, 29, 75, 0.94),
+        rgba(13, 30, 58, 0.96)
+    );
+
+    border: 1px solid rgba(151, 116, 255, 0.35);
+    border-radius: 1.2rem;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(113, 76, 255, 0.12);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.app__form-label {
+    color: #F0EDFF;
+}
+
+.app__form-textarea {
+    background: rgba(5, 13, 32, 0.75);
+    color: #E5E7FF;
+
+    border: 1px solid rgba(139, 111, 255, 0.3);
+    border-radius: 0.9rem;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.app__form-textarea::placeholder {
+    color: #8589A8;
+}
+
+.app__form-textarea:focus {
+    outline: none;
+    border-color: #9675FF;
+
+    box-shadow:
+        0 0 0 3px rgba(150, 117, 255, 0.12),
+        0 0 15px rgba(150, 117, 255, 0.1);
+}
+
+.app__form-footer__button--cancel,
+.app__form-footer__button--delete {
+    color: #C5C8E8;
+
+    transition: color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.app__form-footer__button--cancel:hover {
+    color: #8EBBFF;
+}
+
+.app__form-footer__button--delete:hover {
+    color: #FF718D;
+}
+
+.app__form-footer__button--confirm {
+    background: linear-gradient(
+        110deg,
+        #7548E8,
+        #315FCB
+    );
+
+    color: #FFFFFF;
+    border: 1px solid rgba(180, 155, 255, 0.2);
+
+    box-shadow:
+        0 4px 15px rgba(91, 62, 195, 0.2);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                filter 0.25s ease;
+}
+
+.app__form-footer__button--confirm:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 6px 20px rgba(113, 76, 255, 0.35);
+}
+
+.app__form-footer__button:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================
+   LISTA DE TAREFAS - DARK PURPLE
+======================================== */
+
+.app__section-task-list-item {
+    background: linear-gradient(
+        135deg,
+        rgba(38, 29, 75, 0.94),
+        rgba(13, 30, 58, 0.96)
+    );
+
+    border: 1px solid rgba(151, 116, 255, 0.25);
+    border-radius: 1rem;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        0 0 15px rgba(113, 76, 255, 0.08);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.app__section-task-list-item:hover {
+    border-color: rgba(151, 116, 255, 0.65);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.25),
+        0 0 18px rgba(113, 76, 255, 0.15);
+}
+
+.app__section-task-list-item-description {
+    color: #E5E7FF;
+}
+
+.app__section-task-list-item-active.app__section-task-list-item {
+    border: 1px solid #9675FF;
+
+    box-shadow:
+        0 0 0 2px rgba(150, 117, 255, 0.12),
+        0 0 18px rgba(113, 76, 255, 0.2);
+}
+
+.app_button-edit {
+    transition: transform 0.25s ease,
+                filter 0.25s ease;
+}
+
+.app_button-edit:hover {
+    transform: scale(1.1);
+    filter: brightness(1.3);
+}
+
+.app__section-task-list-item-complete.app__section-task-list-item {
+    background: linear-gradient(
+        135deg,
+        rgba(20, 75, 85, 0.85),
+        rgba(13, 45, 65, 0.95)
+    );
+
+    border: 1px solid rgba(0, 244, 191, 0.3);
+}
+
+.app__section-task-list-item-complete
+.app__section-task-list-item-description {
+    color: #B8DCD9;
+}
+
+/* ========================================
+   MENU DE AÇÕES - AZUL COM EFEITO ROXO
+======================================== */
+
+.app__section-task-header__ul {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    right: 0;
+    min-width: 29rem;
+    padding: 1rem;
+    border-radius: 1.2rem;
+}
+
+.app__section-task-header__ul.active {
+    display: block;
+
+    background: linear-gradient(
+        135deg,
+        rgba(20, 45, 100, 0.97),
+        rgba(13, 30, 58, 0.98)
+    );
+
+    border: 1px solid rgba(43, 130, 220, 0.5);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(20, 100, 200, 0.15);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    animation: menuEntrada 0.25s ease;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes menuEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(2.0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* OPÇÕES DO MENU */
+
+.app__section-task-header__li {
+    margin: 0.4rem 0;
+}
+
+.app__section-task-header__li__button {
+    width: 100%;
+    padding: 1.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+
+    border: none;
+    border-radius: 0.8rem;
+
+    background: transparent;
+    color: #E5EEFF;
+
+    font-family: Montserrat;
+    font-size: 1.4rem;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* EFEITO ROXO AO PASSAR O MOUSE */
+
+.app__section-task-header__li__button:hover {
+    background: rgba(151, 116, 255, 0.18);
+    color: #FFFFFF;
+
+    transform: translateX(3px);
+
+    box-shadow:
+        0 0 12px rgba(151, 116, 255, 0.12);
+}
+
+/* EFEITO ROXO AO CLICAR */
+
+.app__section-task-header__li__button:active {
+    background: rgba(151, 116, 255, 0.35);
+    color: #FFFFFF;
+
+    transform: scale(0.97);
+
+    box-shadow:
+        0 0 15px rgba(151, 116, 255, 0.25);
+}
+
+/* ACESSIBILIDADE */
+
+.app__section-task-header__li__button:focus-visible {
+    outline: 2px solid #B872FF;
+    outline-offset: 2px;
 }
